@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VigiLens | AI Hidden Camera Detection</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">V</div>
+            <div>
+                <h2>VigiLens</h2>
+                <span>AI SECURITY SYSTEM</span>
+            </div>
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav class="navigation">
+            <a href="#dashboard" class="nav-link active" data-section="dashboard">▦ Dashboard</a>
+            <a href="#scanner" class="nav-link" data-section="scanner">⌕ AI Scanner</a>
+            <a href="#webcam" class="nav-link" data-section="webcam">◉ Live Webcam</a>
+            <a href="#history" class="nav-link" data-section="history">◷ Scan History</a>
+            <a href="#analytics" class="nav-link" data-section="analytics">▥ Analytics</a>
+            <a href="#about" class="nav-link" data-section="about">ⓘ About VigiLens</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                AI System Online
+            </div>
+            <p>VigiLens v1.0.0</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">AI-POWERED SECURITY</p>
+                <h1 id="page-title">Dashboard</h1>
+            </div>
+            <div class="top-status">
+                <span class="status-dot"></span>
+                System Active
+            </div>
+        </header>
+
+        <section id="dashboard" class="page-section active-section">
+
+            <div class="welcome-banner">
+                <div>
+                    <p class="eyebrow">WELCOME TO VIGILENS</p>
+                    <h2>Your Space. Your Privacy. Our Priority.</h2>
+                    <p>AI-powered visual inspection to identify camera-like objects.</p>
+                    <button class="primary-btn" data-go="scanner">Start AI Scan →</button>
+                </div>
+                <div class="shield-art">⬡</div>
+            </div>
+
+            <div class="section-heading">
+                <h2>Security Overview</h2>
+                <span>Live session statistics</span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-icon">⌕</span>
+                    <p>Total Scans</p>
+                    <h2 id="total-scans">0</h2>
+                    <small>Recorded scans</small>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">◉</span>
+                    <p>Objects Detected</p>
+                    <h2 id="total-objects">0</h2>
+                    <small>Camera-like objects</small>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">⚠</span>
+                    <p>High Risk Scans</p>
+                    <h2 id="high-risk">0</h2>
+                    <small>Require inspection</small>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">✓</span>
+                    <p>Clear Scans</p>
+                    <h2 id="clear-scans">0</h2>
+                    <small>No objects detected</small>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="content-card">
+                    <h3>Quick Actions</h3>
+                    <p>Choose how you want to inspect your surroundings.</p>
+
+                    <div class="quick-actions">
+                        <button class="action-card" data-go="scanner">
+                            <span>▣</span>
+                            <strong>Image Scanner</strong>
+                            <small>Upload a room photo</small>
+                        </button>
+
+                        <button class="action-card" data-go="webcam">
+                            <span>◉</span>
+                            <strong>Live Webcam</strong>
+                            <small>Inspect using camera</small>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3>Recent Activity</h3>
+                    <div id="recent-activity">
+                        <p class="empty-text">No scans recorded yet.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="scanner" class="page-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>AI Image Scanner</h2>
+                    <p>Upload an image to analyze camera-like objects.</p>
+                </div>
+            </div>
+
+            <div class="content-card scanner-card">
+                <label class="upload-area" for="file">
+                    <span class="upload-icon">↑</span>
+                    <h3>Upload Room Image</h3>
+                    <p>Click to browse or select an image</p>
+                    <small>Supported formats: JPG, JPEG, PNG</small>
+                    <input type="file" id="file" accept="image/jpeg,image/png,image/webp">
+                </label>
+
+                <div class="confidence-control">
+                    <label for="conf">
+                        Detection Confidence:
+                        <strong id="conf-val">0.20</strong>
+                    </label>
+                    <input type="range" id="conf" min="0.1" max="0.9" step="0.05" value="0.2">
+                </div>
+
+                <button class="primary-btn" id="go" type="button">
+                    Analyze Image →
+                </button>
+            </div>
+
+            <div class="result-grid">
+                <div class="content-card">
+                    <h3>Detection Preview</h3>
+                    <div class="result-view" id="view">
+                        <p>Your analyzed image will appear here.</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h3>Detection Results</h3>
+                    <div id="banner" class="risk-banner" hidden></div>
+                    <ul id="found" class="detection-list"></ul>
+                    <p id="err" class="error-message" role="alert"></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="webcam" class="page-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Live Webcam Scanner</h2>
+                    <p>Analyze live camera frames for visible camera-like objects.</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div id="webcam-view" class="webcam-view">
+                    <div>
+                        <span class="camera-icon">◉</span>
+                        <p>Webcam is currently stopped.</p>
+                    </div>
+                </div>
+
+                <div class="webcam-controls">
+                    <button class="primary-btn" id="webcam-start">Start Webcam</button>
+                    <button class="secondary-btn" id="webcam-stop">Stop Webcam</button>
+                </div>
+
+                <p id="webcam-status" class="muted-text">Camera access requires browser permission.</p>
+            </div>
+        </section>
+
+        <section id="history" class="page-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Detection History</h2>
+                    <p>Review your recent image scan records.</p>
+                </div>
+                <div class="button-group">
+                    <button class="secondary-btn" id="downloadReport">Download PDF</button>
+                    <button class="danger-btn" id="clearHistory">Clear History</button>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div id="historyList">
+                    <p class="empty-text">No scan history yet.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="analytics" class="page-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Security Analytics</h2>
+                    <p>Overview of your detection activity.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <p>Total Scans</p>
+                    <h2 id="analytics-scans">0</h2>
+                </div>
+                <div class="stat-card">
+                    <p>Detected Objects</p>
+                    <h2 id="analytics-objects">0</h2>
+                </div>
+                <div class="stat-card">
+                    <p>High Risk</p>
+                    <h2 id="analytics-high">0</h2>
+                </div>
+                <div class="stat-card">
+                    <p>Clear Scans</p>
+                    <h2 id="analytics-clear">0</h2>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Risk Distribution</h3>
+                <div id="risk-chart" class="risk-chart">
+                    <p class="empty-text">Complete some scans to view analytics.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="page-section">
+            <div class="content-card about-card">
+                <div class="brand-icon large">V</div>
+                <h2>About VigiLens</h2>
+                <p>
+                    VigiLens is an AI-powered visual inspection system
+                    designed to identify visible objects that resemble
+                    hidden cameras and surveillance devices.
+                </p>
+
+                <h3>Technology Stack</h3>
+                <div class="tech-tags">
+                    <span>Python</span>
+                    <span>Flask</span>
+                    <span>YOLO</span>
+                    <span>OpenCV</span>
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+                </div>
+
+                <div class="disclaimer">
+                    <strong>Important Safety Notice</strong>
+                    <p>
+                        VigiLens detects visible camera-like objects.
+                        It cannot reliably identify fully concealed devices.
+                        A clear scan does not guarantee that a room is safe.
+                        Always inspect suspicious areas manually.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <span>© 2026 VigiLens AI Security System</span>
+            <span>Built with Python & YOLO</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

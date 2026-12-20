@@ -1,0 +1,33 @@
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+instance/
+.DS_Store
+.idea/
+.vscode/
+
+# Datasets and training files
+dataset/
+dataset_download/
+runs/
+
+# Backup and testing files
+app_backup.py
+app_broken_copy.py
+camera_test.py
+check_model.py
+edges.py
+grayscale.py
+quick_test.py
+test_custom_model.py
+yolo_camera.py
+yolo_test.py
+class16_box_check.jpg
+yolo11n.pt
+
+# Keep the trained model
+!models/
+!models/best.pt
